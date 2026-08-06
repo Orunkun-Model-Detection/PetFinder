@@ -1,40 +1,40 @@
 # 📓 RSNA Notebooks
 
-Notebooks d'exploration (EDA) et notebooks Kaggle de soumission pour la compétition
-**RSNA Knee Abnormality Detection 2026**.
+Exploratory data analysis (EDA) notebooks and Kaggle submission notebooks for the
+**RSNA Knee Abnormality Detection 2026** competition.
 
 ## Structure
 
 ```
 rsna-notebooks/
-├── eda/                  # Notebooks d'exploration des données
-├── baselines/            # Notebooks de modèles de base
-├── experiments/          # Notebooks d'expériences
-└── kaggle/               # Notebooks finaux de soumission Kaggle
+├── eda/                  # Data exploration notebooks
+├── baselines/            # Baseline model notebooks
+├── experiments/          # Experiment notebooks
+└── kaggle/               # Final Kaggle submission notebooks
 ```
 
-## Règles
+## Rules
 
-- Chaque notebook est **auto-suffisant** (imports, config, exécution).
-- Les notebooks de soumission (`kaggle/`) doivent tenir dans **≤ 9 h** sur Kaggle.
-- Ne pas committer de données ni de checkpoints.
-- Documenter le score CV / LB dans l'en-tête de chaque notebook.
+- Each notebook is **self-contained** (imports, config, execution).
+- Submission notebooks (`kaggle/`) must fit within **≤ 9 h** on Kaggle.
+- Do not commit data or checkpoints.
+- Document the CV / LB score in the header of each notebook.
 
-## Notebooks prévus
+## Planned notebooks
 
-| Notebook | Objectif |
+| Notebook | Objective |
 |---|---|
-| `eda/01_labels.ipynb` | Distribution des 12 labels, corrélations |
-| `eda/02_series.ipynb` | Plans anatomiques, séries, coupes |
-| `eda/03_reports.ipynb` | Analyse des rapports (langues, longueur) |
-| `baselines/01_text_only.ipynb` | Baseline texte seul |
-| `baselines/02_image_only.ipynb` | Baseline image seule |
-| `baselines/03_multimodal.ipynb` | Baseline multimodal |
-| `kaggle/submission.ipynb` | Notebook final de soumission |
+| `eda/01_labels.ipynb` | Distribution of the 12 labels, correlations |
+| `eda/02_series.ipynb` | Anatomical planes, series, slices |
+| `eda/03_reports.ipynb` | Report analysis (languages, length) |
+| `baselines/01_text_only.ipynb` | Text-only baseline |
+| `baselines/02_image_only.ipynb` | Image-only baseline |
+| `baselines/03_multimodal.ipynb` | Multimodal baseline |
+| `kaggle/submission.ipynb` | Final submission notebook |
 
-## Soumission Kaggle
+## Kaggle submission
 
-Le notebook final doit :
-1. Charger les données depuis `/kaggle/input/rsna-knee-abnormality-detection`
-2. Exécuter le pipeline (préprocessing → inférence)
-3. Écrire `submission.csv` dans `/kaggle/working/`
+The final notebook must:
+1. Load data from `/kaggle/input/rsna-knee-abnormality-detection`
+2. Run the pipeline (preprocessing → inference)
+3. Write `submission.csv` to `/kaggle/working/`
