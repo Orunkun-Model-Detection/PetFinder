@@ -1,46 +1,46 @@
-# Données et expériences
+# Data and experiments
 
-Aucune expérience n’a encore été exécutée dans ce dépôt. Aucun score ni gain financier n’est revendiqué.
+No experiment has been run in this repository yet. No score or financial gain is claimed.
 
-## Fiche d’un jeu de données
+## Dataset record
 
-Pour chaque source envisagée, renseigner :
+For every proposed source, record:
 
-- URL, version, date d’accès et conditions d’utilisation ;
-- unité d’observation, colonnes, volume et valeurs manquantes ;
-- cible mesurée et rapport avec le parcours de collecte ;
-- doublons, biais et informations susceptibles de révéler la cible ;
-- séparation entraînement, validation et test ;
-- statut public, privé ou synthétique des données.
+- URL, version, access date, and terms of use;
+- unit of observation, columns, size, and missing values;
+- measured target and its relationship to the fundraising journey;
+- duplicates, bias, and information that could reveal the target;
+- training, validation, and test split;
+- whether the data is public, private, or synthetic.
 
-Les autorisations du concours restent à confirmer dans le [cadrage](competition.md). Ne pas publier des données dont les droits de redistribution ne sont pas établis.
+Competition permissions still need confirmation in the [competition brief](competition.md). Do not publish data without established redistribution rights.
 
-## Protocole d’évaluation
+## Evaluation protocol
 
-Définir la métrique après le choix du problème. Utiliser une méthode de référence simple et conserver la même séparation pour les comparaisons. Si plusieurs observations concernent le même animal ou la même campagne, éviter leur présence dans plusieurs jeux.
+Define the metric after choosing the problem. Use a simple baseline and keep the same split for comparisons. If several observations concern the same animal or campaign, prevent them from appearing in different splits.
 
-Rapporter la qualité, les erreurs, la latence et les ressources consommées. Distinguer les résultats observés des simulations et des hypothèses de collecte.
+Report quality, errors, latency, and resource use. Distinguish observed results from simulations and fundraising assumptions.
 
-Chaque notebook indiquera ses dépendances, ses sources, sa configuration, sa graine aléatoire et les étapes nécessaires à sa reproduction.
+Each notebook must identify its dependencies, sources, configuration, random seed, and reproduction steps.
 
-## Parité, benchmarks et impact
+## Parity, benchmarks, and impact
 
-Relier chaque expérience aux [fonds nets et indicateurs métier](objectives.md), puis aux [objectifs techniques](stack.md). Présenter séparément gains du modèle et gains éventuels de revenus.
+Connect each experiment to [net funds and business metrics](objectives.md), then to the [engineering goals](stack.md). Report model improvements separately from any revenue improvements.
 
-Comparer des entrées fixes entre la référence Burn ou Python, ONNX Runtime et ONNX Runtime Web. Fixer les tolérances numériques avant la comparaison et vérifier le prétraitement. Consigner versions du modèle, de l’opset, des runtimes et des dépendances.
+Compare fixed inputs across the Burn or Python reference, ONNX Runtime, and ONNX Runtime Web. Set numerical tolerances before comparison and verify preprocessing. Record model, opset, runtime, and dependency versions.
 
-Criterion mesurera les composants Rust natifs. Pour le navigateur, consigner appareil, navigateur, mode WebGPU ou WASM, répétitions, médiane et p95. Séparer téléchargement, initialisation, prétraitement et inférence à chaud. La cible de moins de 100 ms concerne le p95 de cette dernière sur les appareils de référence à définir.
+Criterion will measure native Rust components. For the browser, record the device, browser, WebGPU or WASM mode, repetition count, median, and p95. Separate downloading, initialization, preprocessing, and warm inference. The target of less than 100 ms applies to the p95 of warm inference on reference devices that remain to be defined.
 
-Mesurer la taille du modèle, la mémoire et la part des scénarios exécutés localement. Un repli WASM reste local, mais ses performances seront mesurées séparément.
+Measure model size, memory, and the share of scenarios executed locally. A WASM fallback still counts as local inference, but its performance will be measured separately.
 
-## Journal
+## Experiment log
 
-| Date | Question | Données / version | Référence | Méthode | Résultat | Coût / latence | Limites |
+| Date | Question | Data / version | Baseline | Method | Result | Cost / latency | Limitations |
 |---|---|---|---|---|---|---|---|
-| — | Aucune expérience exécutée | — | — | — | — | — | — |
+| — | No experiment run | — | — | — | — | — | — |
 
-## Coût d’exploitation
+## Operating costs
 
-Estimer le coût mensuel pour 1 000 utilisateurs actifs à partir de l’hébergement, du stockage et du volume d’inférences ou d’appels externes. Indiquer la monnaie, les tarifs datés, les quotas, le nombre d’actions par utilisateur et l’incertitude de l’estimation.
+Estimate the monthly cost for 1,000 active users from hosting, storage, and the volume of inference or external API calls. State the currency, dated prices, quotas, actions per user, and estimation uncertainty.
 
-Inclure PostgreSQL, l’observabilité et le trafic de distribution des modèles. Présenter séparément le budget mensuel initial, le coût à 1 000 utilisateurs et les frais de paiement ; intégrer les charges attribuables dans le calcul des fonds nets.
+Include PostgreSQL, observability, and model distribution traffic. Report the initial monthly budget, the cost at 1,000 users, and payment fees separately; include attributable expenses when calculating net funds.

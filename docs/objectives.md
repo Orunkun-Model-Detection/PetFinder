@@ -1,52 +1,52 @@
-# Objectifs et impact
+# Objectives and impact
 
-Cadrage métier adopté par l’équipe le **17 décembre 2026**. Les exigences du concours et leurs sources sont suivies dans le [cadrage](competition.md).
+Business scope adopted by the team on **December 17, 2026**. Competition requirements and their sources are tracked in the [competition brief](competition.md).
 
-## Mission et question de recherche
+## Mission and research question
 
-Concevoir un système numérique utilisant l’intelligence artificielle ou la data science pour générer des revenus durables destinés aux refuges et aux sauveteurs d’animaux, avec des coûts de fonctionnement minimaux.
+Build a digital system that uses artificial intelligence or data science to generate sustainable revenue for animal shelters and rescuers while keeping operating costs to a minimum.
 
-> Comment exploiter les interactions numériques des passionnés d’animaux pour maximiser les fonds nets collectés par les refuges, grâce à un système intelligent dont les coûts opérationnels sont minimaux ?
+> How can digital interactions among animal enthusiasts maximize net funds raised for shelters through an intelligent system with minimal operating costs?
 
-## Hypothèses à tester
+## Hypotheses to test
 
-Le projet part du besoin de financer l’alimentation, les soins et l’hébergement des animaux. Nous voulons tester si une interaction utile ou divertissante suscite davantage de participation régulière qu’un parcours de don simple, et si le gain couvre le coût de la solution. Aucun effet sur l’engagement ou les revenus n’est encore démontré.
+The project starts from the need to fund food, care, and shelter for animals. We want to test whether a useful or entertaining interaction encourages more regular participation than a simple donation flow, and whether the gain covers the solution's cost. No effect on engagement or revenue has been demonstrated yet.
 
-Le parcours envisagé relie : intérêt pour les animaux → interaction numérique → recommandation, personnalisation, prédiction ou analyse → contribution financière → financement des refuges.
+The proposed journey connects: interest in animals → digital interaction → recommendation, personalization, prediction, or analysis → financial contribution → shelter funding.
 
-Les dons, fonctionnalités payantes et sponsoring sont des mécanismes candidats. Le premier prototype retiendra une interaction précise et un mécanisme de revenu pour permettre une évaluation lisible.
+Donations, paid features, and sponsorship are candidate revenue mechanisms. The first prototype will select one specific interaction and one revenue mechanism to keep evaluation clear.
 
-## Rôle du modèle
+## Model responsibilities
 
-Le modèle doit améliorer une décision ou une interaction du produit et être comparé à une référence simple. Le projet n’impose ni LLM, ni chatbot, ni prédiction des seuls revenus futurs. Le choix des données suivra les autorisations confirmées du concours.
+The model must improve a product decision or interaction and be compared against a simple baseline. The project does not require an LLM, chatbot, or prediction of future revenue alone. Data selection will follow confirmed competition permissions.
 
-## Mesurer la valeur
+## Measuring value
 
-Pour une période et un périmètre identiques, suivre :
+For the same period and scope, track:
 
-| Indicateur | Définition de travail |
+| Metric | Working definition |
 |---|---|
-| Fonds nets disponibles pour les refuges | Revenus encaissés moins remboursements, frais de paiement et coûts d’exploitation attribuables au service |
-| Fonds effectivement versés | Montants transférés aux bénéficiaires, suivis séparément des fonds disponibles |
-| Valeur par utilisateur actif | Fonds nets divisés par le nombre d’utilisateurs actifs, avec définition de l’activité |
-| Engagement | Participation, retour dans le temps et passage à une contribution |
-| Récurrence | Contributions répétées sur une période définie |
-| Coût du service | Hébergement, données, stockage, distribution des modèles et inférence |
+| Net funds available to shelters | Revenue received minus refunds, payment fees, and operating costs attributable to the service |
+| Funds actually disbursed | Amounts transferred to beneficiaries, tracked separately from available funds |
+| Value per active user | Net funds divided by the number of active users, with activity explicitly defined |
+| Engagement | Participation, return visits over time, and conversion to a contribution |
+| Recurrence | Repeated contributions over a defined period |
+| Service cost | Hosting, data, storage, model distribution, and inference |
 
-Documenter les frais et la répartition des fonds pour éviter de compter deux fois une charge. Une simulation de don ou de sponsoring n’est pas un revenu encaissé.
+Document fees and fund allocation to avoid counting an expense twice. A simulated donation or sponsorship is not revenue received.
 
-## Preuves attendues
+## Expected evidence
 
-La grille transmise par l’équipe est reprise dans le [cadrage du concours](competition.md), avec son niveau de vérification. Elle guide les preuves à préparer :
+The evaluation rubric supplied by the team is included in the [competition brief](competition.md), along with its verification status. It guides the evidence to prepare:
 
-| Dimension | Poids de travail | Preuve visée |
+| Dimension | Planning weight | Intended evidence |
 |---|---|---|
-| Data science et modélisation | 30 % | Référence, validation, analyse des erreurs et utilité du modèle |
-| Impact et viabilité économique | 30 % | Parcours de revenu, fonds nets, récurrence et bénéficiaires |
-| Fonctionnalité et expérience utilisateur | 20 % | Parcours complet utilisable avec de nouvelles entrées |
-| Coûts opérationnels et marge | 10 % | Coûts attribuables et rapport aux revenus |
-| Documentation et démonstration | 10 % | Expériences reproductibles, dossier et démo accessibles |
+| Data science and modeling | 30% | Baseline, validation, error analysis, and model usefulness |
+| Impact and economic viability | 30% | Revenue journey, net funds, recurrence, and beneficiaries |
+| Functionality and user experience | 20% | A complete journey that works with new inputs |
+| Operating costs and margin | 10% | Attributable costs and their relationship to revenue |
+| Documentation and demonstration | 10% | Reproducible experiments, submission package, and accessible demo |
 
-Comparer le parcours intelligent à une référence sans personnalisation, à conditions comparables. Prévoir les mesures avant l’expérience ; rapporter durée, échantillon, incertitudes et limites. Sans expérience avec de vrais utilisateurs, présenter les résultats comme des simulations ou des estimations.
+Compare the intelligent journey against a baseline without personalization under comparable conditions. Plan measurements before the experiment; report duration, sample size, uncertainty, and limitations. Without an experiment involving real users, describe results as simulations or estimates.
 
-Une amélioration de précision, de popularité ou de taux de clic ne prouve pas à elle seule une hausse des fonds nets. Le [journal d’expériences](experiments.md) reliera les mesures du modèle aux résultats du parcours et aux coûts.
+An improvement in accuracy, popularity, or click-through rate does not by itself establish an increase in net funds. The [experiment log](experiments.md) will connect model measurements to journey outcomes and costs.

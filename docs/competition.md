@@ -1,34 +1,34 @@
-# Cadrage du concours
+# Competition brief
 
-Dernière revue documentaire : **17 décembre 2026**.
+Last documentation review: **December 17, 2026**.
 
-## Sources et niveau de vérification
+## Sources and verification status
 
-La [page officielle Kaggle](https://www.kaggle.com/competitions/petfinder-ai-fur-good) et son [règlement](https://www.kaggle.com/competitions/petfinder-ai-fur-good/rules) font autorité. Leur contenu n’a pas pu être consulté lors de cette mise à jour.
+The [official Kaggle page](https://www.kaggle.com/competitions/petfinder-ai-fur-good) and its [rules](https://www.kaggle.com/competitions/petfinder-ai-fur-good/rules) are authoritative. Their contents could not be accessed during this documentation update.
 
-Les informations ci-dessous proviennent de deux sources secondaires : [AI Contest](https://aicontest.info/contest/petfinder-ai-fur-good/) et [entr.win](https://entr.win/c/petfinder-my-ai-fur-good-41cbb7/). Elles servent au cadrage et doivent être confrontées au texte officiel avant la participation et la soumission.
+The information below comes from two secondary sources: [AI Contest](https://aicontest.info/contest/petfinder-ai-fur-good/) and [entr.win](https://entr.win/c/petfinder-my-ai-fur-good-41cbb7/). It supports planning and must be checked against the official text before participation and submission.
 
-## Repères provisoires
+## Provisional information
 
-D’après [entr.win](https://entr.win/c/petfinder-my-ai-fur-good-41cbb7/), le concours prend la forme d’un hackathon. La clôture annoncée est le **28 février 2027 à 23 h 59 UTC**, soit le **1er mars 2027 à 00 h 59 à Douala**. Cette date reste à confirmer sur Kaggle.
+According to [entr.win](https://entr.win/c/petfinder-my-ai-fur-good-41cbb7/), the competition is a hackathon. The announced deadline is **February 28, 2027, at 23:59 UTC**, or **March 1, 2027, at 00:59 in Douala**. This date still needs confirmation on Kaggle.
 
-D’après [AI Contest](https://aicontest.info/contest/petfinder-ai-fur-good/), les éléments suivants sont à vérifier :
+According to [AI Contest](https://aicontest.info/contest/petfinder-ai-fur-good/), the following items need verification:
 
-| Sujet | Indication secondaire |
+| Topic | Secondary-source information |
 |---|---|
-| Produit | Collecte en ligne avec analyse de données ou modèle réellement intégré ; coût réduit ; paiements simulables |
-| Équipe | Cinq personnes au maximum |
-| Évaluation | Modélisation 30 %, impact 30 %, expérience 20 %, coût 10 %, documentation et vidéo 10 % |
-| Dossier | Un Writeup de 1 500 mots maximum, notebook public reproductible, démo accessible, vidéo de trois minutes maximum et code public |
-| Données | Données externes ou synthétiques envisageables ; collecte automatisée du site, de l’application ou de l’API PetFinder.my interdite |
-| Publication | Exigences de licences du code et de la documentation à vérifier ; ressources privées jointes susceptibles de devenir publiques |
+| Product | Online fundraising with integrated data analysis or a model; low costs; simulated payments allowed |
+| Team | No more than five people |
+| Evaluation | Modeling 30%, impact 30%, user experience 20%, cost 10%, documentation and video 10% |
+| Submission | One Writeup of no more than 1,500 words, a public reproducible notebook, an accessible demo, a video of no more than three minutes, and public code |
+| Data | External or synthetic data may be used; automated collection from the PetFinder.my website, application, or API is prohibited |
+| Publication | Code and documentation licensing requirements need verification; attached private resources may become public |
 
-## Vérification à effectuer
+## Verification checklist
 
-- [ ] Lire les pages officielles : description, évaluation, dates et règlement.
-- [ ] Recopier les passages utiles avec leur URL, leur section et leur date de consultation.
-- [ ] Confirmer les livrables, les critères, l’éligibilité, les données autorisées et les licences.
-- [ ] Vérifier les modalités d’accès à la démonstration pendant l’évaluation.
-- [ ] Mettre à jour ce document et la feuille de route en cas de différence.
+- [ ] Read the official description, evaluation criteria, timeline, and rules.
+- [ ] Record relevant excerpts with their URL, section, and access date.
+- [ ] Confirm deliverables, criteria, eligibility, permitted data, and licenses.
+- [ ] Check the demo access requirements throughout judging.
+- [ ] Update this document and the roadmap if any information differs.
 
-Aucune licence de projet n’est choisie par ce document. Le dépôt ne contient actuellement aucun fichier `LICENSE`.
+This document does not select a project license. The repository currently has no `LICENSE` file.

@@ -1,34 +1,34 @@
-# Préparer la soumission
+# Preparing the submission
 
-Les exigences provisoires et leurs sources sont centralisées dans le [cadrage du concours](competition.md). Les éléments ci-dessous constituent notre procédure de préparation ; ils ne remplacent pas le règlement officiel.
+Provisional requirements and their sources are centralized in the [competition brief](competition.md). The following steps are our preparation procedure; they do not replace the official rules.
 
-## Dossier de travail
+## Working package
 
-Préparer un récit qui relie le besoin du refuge, le parcours de collecte, le rôle du modèle et les résultats observés. Documenter qui contribue, comment les fonds sont destinés aux bénéficiaires et quelles étapes sont simulées.
+Prepare a narrative connecting shelter needs, the fundraising journey, the model's role, and observed results. Document who contributes, how funds are intended for beneficiaries, and which steps are simulated.
 
-La démonstration devra présenter le parcours complet et un cas d’erreur. Les mesures du modèle seront reliées au notebook et au [journal d’expériences](experiments.md).
+The demo must show the complete journey and an error case. Model measurements will link to the notebook and the [experiment log](experiments.md).
 
-Le dossier reliera la [question de recherche](objectives.md) aux fonds nets, à l’engagement et aux coûts. Il présentera la [stack Rust](stack.md), la parité du modèle et la compatibilité navigateur, en distinguant objectifs et mesures obtenues.
+The package will connect the [research question](objectives.md) to net funds, engagement, and costs. It will present the [Rust stack](stack.md), model parity, and browser compatibility, distinguishing targets from achieved measurements.
 
-## Contrôles avant publication
+## Pre-publication checks
 
-- [ ] Comparer chaque livrable aux exigences officielles à jour.
-- [ ] Exécuter le notebook depuis une session vierge.
-- [ ] Vérifier que les versions des données et du modèle sont identifiables.
-- [ ] Vérifier les liens du dépôt, du notebook, de la démonstration et de la vidéo.
-- [ ] Tester le parcours avec une nouvelle entrée.
-- [ ] Documenter les limites du modèle et les hypothèses d’impact.
-- [ ] Renseigner les coûts mesurés ou estimés et leur méthode de calcul.
-- [ ] Identifier clairement les étapes de paiement simulées.
-- [ ] Vérifier les licences et retirer les secrets ou données non publiables.
-- [ ] Soumettre le dossier selon la procédure Kaggle et conserver la confirmation.
+- [ ] Compare each deliverable with the current official requirements.
+- [ ] Run the notebook from a clean session.
+- [ ] Verify that data and model versions are identifiable.
+- [ ] Verify repository, notebook, demo, and video links.
+- [ ] Test the journey with a new input.
+- [ ] Document model limitations and impact assumptions.
+- [ ] Record measured or estimated costs and the calculation method.
+- [ ] Clearly identify simulated payment steps.
+- [ ] Check licenses and remove secrets or data that cannot be published.
+- [ ] Submit the package through the Kaggle procedure and retain confirmation.
 
-## État des livrables
+## Deliverable status
 
-| Élément | État |
+| Item | Status |
 |---|---|
-| Notebook reproductible | À créer |
-| Application et démonstration | À concevoir |
-| Vidéo et captures | À préparer |
-| Rapport de résultats et de coûts | À produire |
-| Dossier Kaggle | À rédiger après confirmation des règles |
+| Reproducible notebook | To create |
+| Application and demo | To design |
+| Video and screenshots | To prepare |
+| Results and cost report | To produce |
+| Kaggle package | To write after confirming the rules |

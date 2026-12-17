@@ -1,55 +1,55 @@
-# Feuille de route
+# Roadmap
 
-État initial : documentation et répertoires de notebooks préparés. Les étapes suivantes restent à réaliser. Les dates du concours sont suivies dans le [cadrage](competition.md).
+Initial state: documentation and reserved notebook directories are prepared. The following steps remain to be completed. Competition dates are tracked in the [competition brief](competition.md).
 
-Les [objectifs métier](objectives.md) et la [stack Rust](stack.md) sont adoptés. Aucun composant applicatif ni benchmark n’est encore livré.
+The [project objectives](objectives.md) and [Rust stack](stack.md) have been adopted. No application component or benchmark has been delivered yet.
 
-## 1. Choisir le problème et les données
+## 1. Choose the problem and data
 
-- [ ] Confirmer le règlement officiel et consigner les exigences.
-- [ ] Choisir un utilisateur cible, une interaction numérique et un mécanisme de revenu pour le prototype.
-- [ ] Décrire qui contribue, qui reçoit les fonds et la valeur apportée.
-- [ ] Inventorier les données, les droits d’utilisation et les limites.
-- [ ] Définir les fonds nets, les contributions répétées et la référence sans personnalisation.
+- [ ] Confirm the official rules and record the requirements.
+- [ ] Choose a target user, a digital interaction, and a revenue mechanism for the prototype.
+- [ ] Describe who contributes, who receives the funds, and the value provided.
+- [ ] Inventory the data, usage rights, and limitations.
+- [ ] Define net funds, repeated contributions, and the baseline without personalization.
 
-Critère de sortie : un scénario précis, un jeu de données utilisable et une évaluation définie.
+Acceptance criterion: a specific scenario, a usable dataset, and a defined evaluation protocol.
 
-## 2. Évaluer une première approche
+## 2. Evaluate an initial approach
 
-- [ ] Explorer les données dans `eda/`.
-- [ ] Construire une référence dans `baselines/`.
-- [ ] Tester un modèle et analyser ses erreurs.
-- [ ] Vérifier l’export ONNX et la parité avec le modèle de référence.
-- [ ] Tester ONNX Runtime Web avec WebGPU et le repli local WASM.
-- [ ] Mesurer qualité, latence et ressources consommées.
-- [ ] Renseigner le [journal d’expériences](experiments.md).
+- [ ] Explore the data in `eda/`.
+- [ ] Build a reference method in `baselines/`.
+- [ ] Test a model and analyze its errors.
+- [ ] Verify ONNX export and parity with the reference model.
+- [ ] Test ONNX Runtime Web with WebGPU and the local WASM fallback.
+- [ ] Measure quality, latency, and resource use.
+- [ ] Update the [experiment log](experiments.md).
 
-Critère de sortie : une expérience reproductible, avec comparaison et limites documentées.
+Acceptance criterion: a reproducible experiment with a documented comparison and limitations.
 
-## 3. Construire la démonstration
+## 3. Build the demonstration
 
-- [ ] Initialiser le workspace Rust selon la [structure cible](stack.md).
-- [ ] Relier Leptos/WASM, Actix Web et PostgreSQL/SQLx.
-- [ ] Définir les entrées et sorties du modèle.
-- [ ] Relier le modèle au parcours utilisateur.
-- [ ] Montrer les étapes de collecte, en indiquant celles qui sont simulées.
-- [ ] Tester les entrées nouvelles, invalides ou incomplètes.
-- [ ] Comparer les sorties de l’application et du notebook.
-- [ ] Confirmer l’éligibilité Stripe et le parcours des bénéficiaires, ou conserver la simulation.
-- [ ] Mettre en place Docker, GitHub Actions, Tracing et Prometheus.
-- [ ] Mesurer avec Criterion et le protocole navigateur.
-- [ ] Comparer les résultats aux cibles d’inférence locale, de latence et de coût.
-- [ ] Évaluer l’effet du parcours intelligent sur les fonds nets ; distinguer résultats réels et simulations.
-- [ ] Estimer le coût mensuel pour 1 000 utilisateurs actifs avec des hypothèses explicites.
+- [ ] Initialize the Rust workspace according to the [target structure](stack.md).
+- [ ] Connect Leptos/WASM, Actix Web, and PostgreSQL/SQLx.
+- [ ] Define model inputs and outputs.
+- [ ] Connect the model to the user journey.
+- [ ] Show the fundraising steps and identify simulated ones.
+- [ ] Test new, invalid, and incomplete inputs.
+- [ ] Compare application and notebook outputs.
+- [ ] Confirm Stripe eligibility and the beneficiary flow, or retain the simulation.
+- [ ] Set up Docker, GitHub Actions, Tracing, and Prometheus.
+- [ ] Measure performance with Criterion and the browser protocol.
+- [ ] Compare results against local inference, latency, and cost targets.
+- [ ] Evaluate the intelligent journey's effect on net funds; distinguish real results from simulations.
+- [ ] Estimate the monthly cost for 1,000 active users with explicit assumptions.
 
-Critère de sortie : un parcours exécutable de bout en bout et des mesures observées.
+Acceptance criterion: an executable end-to-end journey and observed measurements.
 
-## 4. Préparer la soumission
+## 4. Prepare the submission
 
-- [ ] Vérifier les exigences officielles à jour.
-- [ ] Reproduire le notebook depuis une session vierge.
-- [ ] Déployer et vérifier la démonstration.
-- [ ] Préparer les livrables du [guide de soumission](submission.md).
-- [ ] Publier les résultats réellement obtenus et leurs limites.
+- [ ] Verify the current official requirements.
+- [ ] Reproduce the notebook from a clean session.
+- [ ] Deploy and verify the demo.
+- [ ] Prepare the deliverables in the [submission guide](submission.md).
+- [ ] Publish actual results and their limitations.
 
-Critère de sortie : dossier complet, liens accessibles et reproduction vérifiée.
+Acceptance criterion: a complete package, accessible links, and verified reproduction.

@@ -1,30 +1,30 @@
-# Contribuer à PetFinder
+# Contributing to PetFinder
 
-Le projet est porté par [Orunkun-Model-Detection](https://github.com/Orunkun-Model-Detection) pour le concours AI Fur Good. Lire le [README](README.md) et le [cadrage](docs/competition.md) avant de commencer.
+This project is maintained by [Orunkun-Model-Detection](https://github.com/Orunkun-Model-Detection) for the AI Fur Good competition. Read the [README](README.md) and [competition brief](docs/competition.md) before getting started.
 
-Les [objectifs métier](docs/objectives.md) et la [stack technique](docs/stack.md) fixent les orientations retenues. Le modèle, les données et le mécanisme de revenu restent à choisir. Documenter les changements de ces décisions avec leurs raisons et leurs mesures.
+The [project objectives](docs/objectives.md) and [technical stack](docs/stack.md) define the selected direction. The model, data, and revenue mechanism remain to be chosen. Document changes to these decisions with their rationale and measurements.
 
-## Organisation du travail
+## Workflow
 
-1. Décrire le problème et le résultat attendu.
-2. Créer une branche depuis `main`.
-3. Réaliser un changement limité à cet objectif.
-4. Vérifier le résultat avec les moyens disponibles.
-5. Ouvrir une pull request avec les changements, les vérifications et les limites.
-6. Faire relire les changements avant leur intégration.
+1. Describe the problem and expected outcome.
+2. Create a branch from `main`.
+3. Make a change focused on that objective.
+4. Verify the result using the available tools.
+5. Open a pull request describing the changes, checks, and limitations.
+6. Have the changes reviewed before merging.
 
-## Documentation et notebooks
+## Documentation and notebooks
 
-- Écrire la documentation d’équipe en français ; conserver les noms officiels des ressources.
-- Mettre à jour les liens lors d’un déplacement de fichier.
-- Indiquer si une fonctionnalité est proposée, implémentée ou vérifiée.
-- Associer les affirmations sur le concours à une source et une date.
-- Documenter les mesures dans le [journal](docs/experiments.md).
-- Garder les notebooks reproductibles et identifier leurs dépendances.
-- Ne pas versionner les secrets, données privées ou artefacts volumineux.
+- Write all repository documentation in English, including diagram labels, comments, and notebook explanations; retain official resource names.
+- Update links when moving a file.
+- State whether a feature is proposed, implemented, or verified.
+- Attach a source and date to claims about the competition.
+- Record measurements in the [experiment log](docs/experiments.md).
+- Keep notebooks reproducible and identify their dependencies.
+- Do not commit secrets, private data, or large artifacts.
 
-## Vérification
+## Verification
 
-Pour une modification documentaire, relire le contenu, vérifier les liens relatifs et la cohérence avec les fichiers présents.
+For documentation changes, review the content, check relative links, and ensure that descriptions match the files present.
 
-Aucune commande d’installation, de test applicatif ou d’entraînement n’est encore disponible. Les futurs composants devront fournir leurs instructions d’exécution et leurs vérifications avant d’être annoncés comme utilisables.
+No installation, application test, or training command is available yet. Future components must provide execution instructions and verification steps before being described as usable.

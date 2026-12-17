@@ -1,57 +1,57 @@
-# Architecture Rust du projet
+# Rust project architecture
 
-La [stack technique](stack.md) est retenue ; les composants restent à implémenter. Le parcours précis et le modèle seront choisis selon les [objectifs métier](objectives.md).
+The [technical stack](stack.md) has been selected; the components remain to be implemented. The specific user journey and model will be chosen according to the [project objectives](objectives.md).
 
-## Parcours fonctionnel
+## User journey
 
-Un refuge prépare une campagne. Un passionné d’animaux participe à une interaction numérique ; le système fournit une recommandation ou une personnalisation utile. Le parcours propose une contribution et rend sa destination compréhensible. Le responsable suit les contributions et les fonds destinés au refuge.
+A shelter prepares a campaign. An animal enthusiast takes part in a digital interaction; the system provides a useful recommendation or personalized experience. The journey offers a way to contribute and makes the destination of funds clear. The campaign manager tracks contributions and funds intended for the shelter.
 
-L’interface, l’inférence et le paiement doivent former un parcours vérifiable. Le modèle n’est pas responsable de confirmer un encaissement.
+The interface, inference, and payment flow must form a verifiable journey. The model is not responsible for confirming that a payment has been received.
 
 ```mermaid
 flowchart TD
-    User[Utilisateur] --> Web[Leptos / WASM]
-    Web --> Bridge[Adaptateur JavaScript]
+    User[User] --> Web[Leptos / WASM]
+    Web --> Bridge[JavaScript adapter]
     Bridge --> ORT[ONNX Runtime Web]
-    ORT --> Local[WebGPU ou WASM CPU local]
+    ORT --> Local[WebGPU or local WASM CPU]
     Web --> API[Actix Web]
     API --> SQL[SQLx / PostgreSQL]
-    API --> Payments[Stripe si éligible ou simulation]
+    API --> Payments[Stripe if eligible or simulation]
     API --> Obs[Tracing / Prometheus]
-    Data[Polars / données] --> Train[Burn ou recherche Python]
-    Train --> Validation[Validation Kaggle / Python]
-    Validation --> ONNX[Artefact ONNX versionné]
+    Data[Polars / data] --> Train[Burn or Python research]
+    Train --> Validation[Kaggle / Python validation]
+    Validation --> ONNX[Versioned ONNX artifact]
     ONNX --> ORT
-    ONNX --> Burn[Import Burn via burn-onnx]
+    ONNX --> Burn[Burn import via burn-onnx]
 ```
 
-## Frontend et inférence locale
+## Frontend and local inference
 
-Leptos pilote l’interface. Un adaptateur JavaScript limité à l’inférence reliera Rust/WASM à ONNX Runtime Web via `wasm-bindgen`, selon le [guide d’intégration JavaScript de Leptos](https://book.leptos.dev/web_sys.html).
+Leptos drives the interface. A JavaScript adapter dedicated to inference will connect Rust/WASM to ONNX Runtime Web through `wasm-bindgen`, following the [Leptos JavaScript integration guide](https://book.leptos.dev/web_sys.html).
 
-Le runtime navigateur utilise des API JavaScript. Les modes WebGPU et WASM CPU sont documentés par [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) et son [guide WebGPU](https://onnxruntime.ai/docs/tutorials/web/ep-webgpu.html). Nous testerons le modèle et ses opérateurs, puis le repli local WASM si WebGPU est indisponible. L’indisponibilité de l’inférence aura un état explicite dans l’interface.
+The browser runtime uses JavaScript APIs. WebGPU and WASM CPU modes are documented in [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) and its [WebGPU guide](https://onnxruntime.ai/docs/tutorials/web/ep-webgpu.html). We will test the model and its operators, then test a local WASM fallback when WebGPU is unavailable. The interface will show an explicit state when inference is unavailable.
 
-Burn sert aux modèles Rust ; ONNX Runtime Web exécute l’artefact ONNX côté navigateur. Une double exécution permanente du même modèle n’est pas prévue.
+Burn handles Rust models; ONNX Runtime Web executes the ONNX artifact in the browser. Running the same model in both engines continuously is not planned.
 
-## Pipeline du modèle
+## Model pipeline
 
-1. Préparer et analyser les données avec Polars et les outils de recherche nécessaires.
-2. Établir une référence, puis entraîner ou adapter le modèle avec Burn ou Python.
-3. Valider la qualité et les erreurs dans le notebook Kaggle/Python.
-4. Produire un artefact ONNX avec prétraitement, dimensions, types, version et empreinte documentés.
-5. Comparer les sorties de référence, ONNX et navigateur sur les mêmes exemples.
-6. Mesurer qualité, latence, mémoire et coût de distribution avant intégration.
+1. Prepare and analyze data with Polars and the necessary research tools.
+2. Establish a baseline, then train or adapt the model with Burn or Python.
+3. Validate quality and analyze errors in the Kaggle/Python notebook.
+4. Produce an ONNX artifact with documented preprocessing, dimensions, types, version, and checksum.
+5. Compare reference, ONNX, and browser outputs on the same examples.
+6. Measure quality, latency, memory, and distribution costs before integration.
 
-La [documentation Burn](https://burn.dev/books/burn/onnx-import.html) décrit l’import avec `burn-onnx` et un export ONNX encore expérimental. Le prototype vérifiera opérateurs, dimensions et versions compatibles avant de retenir le chemin Burn → ONNX. Un modèle étudié en Python pourra être exporté puis importé dans Burn si compatible. L’export ne constitue pas une preuve de parité numérique.
+The [Burn documentation](https://burn.dev/books/burn/onnx-import.html) describes imports through `burn-onnx` and an ONNX export feature that is still experimental. The prototype will verify compatible operators, dimensions, and versions before adopting the Burn → ONNX path. A model researched in Python may be exported and then imported into Burn if compatible. Exporting a model does not establish numerical parity.
 
-## Backend et données
+## Backend and data
 
-Actix Web porte les règles métier, SQLx les accès et migrations PostgreSQL. Le navigateur affiche les contributions ; le backend contrôle leur état et, avec un paiement réel, leur confirmation par le prestataire. Un paiement simulé reste identifiable dans les données et les écrans.
+Actix Web handles business rules; SQLx handles PostgreSQL access and migrations. The browser displays contributions; the backend controls their status and, for real payments, confirmation from the provider. Simulated payments remain identifiable in both data and screens.
 
-Tracing et Prometheus suivront les opérations serveur et les ressources. Les mesures navigateur utiliseront un protocole dédié ; Criterion couvrira les composants Rust natifs.
+Tracing and Prometheus will track server operations and resources. Browser measurements will use a dedicated protocol; Criterion will cover native Rust components.
 
-## Déploiement et limites
+## Deployment and limitations
 
-Docker et GitHub Actions serviront à construire, vérifier et livrer les composants. La première version privilégiera un backend simple et l’inférence locale, avec les [cibles de coût](stack.md) comme critères à mesurer.
+Docker and GitHub Actions will build, verify, and deliver the components. The first version will favor a simple backend and local inference, treating the [cost targets](stack.md) as criteria to measure.
 
-Un résultat de popularité ou d’adoption ne mesure pas directement les dons. Les gains financiers resteront des hypothèses tant que les [mesures d’impact](objectives.md) ne les auront pas établis.
+A popularity or adoption result does not directly measure donations. Financial gains will remain hypotheses until supported by the [impact measurements](objectives.md).
