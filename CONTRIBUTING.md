@@ -27,4 +27,6 @@ The [project objectives](docs/objectives.md) and [technical stack](docs/stack.md
 
 For documentation changes, review the content, check relative links, and ensure that descriptions match the files present.
 
-No installation, application test, or training command is available yet. Future components must provide execution instructions and verification steps before being described as usable.
+Run `sh scripts/check.sh` for documentation, formatting, lint, native tests, browser loader contracts and WASM compilation. Run PostgreSQL and HTTP integration checks as described in the [development guide](docs/development.md).
+
+Describe only checks actually executed. Record environment blockers in [validation status](docs/foundation.md). A technology smoke test is not model validation or evidence of fundraising impact.

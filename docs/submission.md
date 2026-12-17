@@ -1,6 +1,6 @@
 # Preparing the submission
 
-Provisional requirements and their sources are centralized in the [competition brief](competition.md). The following steps are our preparation procedure; they do not replace the official rules.
+Verified public requirements, remaining rule checks and sources are centralized in the [competition brief](competition.md). The following steps are our preparation procedure; they do not replace the official rules.
 
 ## Working package
 
@@ -27,8 +27,8 @@ The package will connect the [research question](objectives.md) to net funds, en
 
 | Item | Status |
 |---|---|
-| Reproducible notebook | To create |
-| Application and demo | To design |
+| Reproducible notebook | Accounting starter exists; model analysis and validation still required |
+| Application and demo | Technology starter exists; fundraising journey and accessible deployment still required |
 | Video and screenshots | To prepare |
 | Results and cost report | To produce |
 | Kaggle package | To write after confirming the rules |

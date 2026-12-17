@@ -1,0 +1,14 @@
+/target/
+/apps/web/dist/
+/apps/web/.stage/
+/apps/web/node_modules/
+.env
+.env.*
+!.env.example
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.pytest_cache/
+/data/
+/models/artifacts/
+*.log

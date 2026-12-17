@@ -1,34 +1,39 @@
 # Competition brief
 
-Last documentation review: **December 17, 2026**.
+Reviewed on **December 17, 2026**.
 
-## Sources and verification status
+## Sources
 
-The [official Kaggle page](https://www.kaggle.com/competitions/petfinder-ai-fur-good) and its [rules](https://www.kaggle.com/competitions/petfinder-ai-fur-good/rules) are authoritative. Their contents could not be accessed during this documentation update.
+The [organizer's official presentation](https://www.petfinder.my/AIFurGood) is now accessible and confirms the public brief below. The [Kaggle rules](https://www.kaggle.com/competitions/petfinder-ai-fur-good/rules) remain authoritative; their detailed terms have not been read directly.
 
-The information below comes from two secondary sources: [AI Contest](https://aicontest.info/contest/petfinder-ai-fur-good/) and [entr.win](https://entr.win/c/petfinder-my-ai-fur-good-41cbb7/). It supports planning and must be checked against the official text before participation and submission.
+## Confirmed public brief
 
-## Provisional information
+Build a working digital fundraising system using data science or ML. Starter, external or synthetic data may be used. Physical merchandise and automated access to the live PetFinder.my service are excluded.
 
-According to [entr.win](https://entr.win/c/petfinder-my-ai-fur-good-41cbb7/), the competition is a hackathon. The announced deadline is **February 28, 2027, at 23:59 UTC**, or **March 1, 2027, at 00:59 in Douala**. This date still needs confirmation on Kaggle.
-
-According to [AI Contest](https://aicontest.info/contest/petfinder-ai-fur-good/), the following items need verification:
-
-| Topic | Secondary-source information |
+| Evaluation | Weight |
 |---|---|
-| Product | Online fundraising with integrated data analysis or a model; low costs; simulated payments allowed |
-| Team | No more than five people |
-| Evaluation | Modeling 30%, impact 30%, user experience 20%, cost 10%, documentation and video 10% |
-| Submission | One Writeup of no more than 1,500 words, a public reproducible notebook, an accessible demo, a video of no more than three minutes, and public code |
-| Data | External or synthetic data may be used; automated collection from the PetFinder.my website, application, or API is prohibited |
-| Publication | Code and documentation licensing requirements need verification; attached private resources may become public |
+| Data science and modeling | 30% |
+| Impact and viability | 30% |
+| Functionality and user experience | 20% |
+| Operating cost and margin | 10% |
+| Writeup and demo | 10% |
 
-## Verification checklist
+Deliver one Writeup of up to 1,500 words, a public reproducible Kaggle notebook, a working demo maintained through judging, public code outside the notebook, screenshots and a YouTube video of at most three minutes. Explain who pays, how beneficiaries receive funds, validation, and costs per 1,000 active users. Videos support the initial shortlist.
 
-- [ ] Read the official description, evaluation criteria, timeline, and rules.
-- [ ] Record relevant excerpts with their URL, section, and access date.
-- [ ] Confirm deliverables, criteria, eligibility, permitted data, and licenses.
-- [ ] Check the demo access requirements throughout judging.
-- [ ] Update this document and the roadmap if any information differs.
+| Milestone | Date at 23:59 UTC |
+|---|---|
+| Entry and team mergers | February 21, 2027 |
+| Final submission | February 28, 2027 |
+| Expected results | April 30, 2027; may move to May |
 
-This document does not select a project license. The repository currently has no `LICENSE` file.
+The final deadline is **March 1, 2027, at 00:59 in Douala**.
+
+## Remaining checks
+
+- Read the detailed Kaggle eligibility, data, publication and licensing terms.
+- Confirm team size, payment simulation conditions and any changes to deadlines.
+- Record relevant sections and access dates before submission.
+
+A [secondary summary](https://aicontest.info/contest/petfinder-ai-fur-good/) mentions simulated payments and winner-specific licenses. Those details are not treated as independently verified rules.
+
+The foundation is published under [MIT](../LICENSE). Review competition-specific publication obligations before submitting.

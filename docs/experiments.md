@@ -1,6 +1,6 @@
 # Data and experiments
 
-No experiment has been run in this repository yet. No score or financial gain is claimed.
+No model or fundraising experiment has been run yet. The starter notebook checks synthetic accounting examples; Rust, loader and API contract tests validate engineering behavior only. No model score or financial gain is claimed.
 
 ## Dataset record
 
@@ -37,7 +37,7 @@ Measure model size, memory, and the share of scenarios executed locally. A WASM 
 
 | Date | Question | Data / version | Baseline | Method | Result | Cost / latency | Limitations |
 |---|---|---|---|---|---|---|---|
-| — | No experiment run | — | — | — | — | — | — |
+| — | No model or fundraising experiment run | — | — | — | — | — | — |
 
 ## Operating costs
 

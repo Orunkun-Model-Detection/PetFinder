@@ -1,6 +1,6 @@
 # Selected technical stack
 
-Team decision dated **December 17, 2026**: prioritize Rust, local inference, and low operating costs. This decision sets the technical direction; the components remain to be implemented.
+Team decision dated **December 17, 2026**: prioritize Rust, local inference, and low operating costs. The Rust foundation now exists. Product-specific data, modeling and payment integrations remain open.
 
 ## Technologies
 
@@ -24,6 +24,12 @@ Team decision dated **December 17, 2026**: prioritize Rust, local inference, and
 
 The model, data, and revenue mechanism will depend on the selected business problem. Stripe remains conditional on the eligibility of the entity and beneficiaries and the chosen flow; see [official availability](https://stripe.com/global). The prototype may retain a clearly identified simulated flow.
 
+## Implementation boundary
+
+The workspace contains Actix, Leptos, SQLx and Burn dependencies. The API exposes tracing and Prometheus-compatible text; no Prometheus server is required to run it. Criterion has a native accounting benchmark.
+
+Polars is selected but not added to the build before dataset selection. The browser loader accepts an injected ONNX Runtime Web module; a runtime bundle and trained artifact are not included. Stripe is not integrated. See [validation status](foundation.md) for checks actually executed.
+
 ## Engineering goals
 
 These figures are **unmeasured targets**, not achieved performance.
@@ -35,13 +41,13 @@ These figures are **unmeasured targets**, not achieved performance.
 | Server inference cost | Close to zero | Measure billed computation and account for model distribution |
 | Initial monthly hosting | Less than USD 10 | Estimate, then check invoices: API, PostgreSQL, storage, traffic, and observability |
 | Scientific reproducibility | Complete | Reproduce with identified versions, data, seeds, and artifacts |
-| Source code | Open source | Choose and publish a license compatible with the confirmed rules |
+| Source code | Open source | Foundation licensed under MIT; detailed competition obligations still require review |
 
 Payment fees are tracked separately from hosting and deducted from [net funds](objectives.md). Document load, prices, and assumptions; no specific hosting provider has been selected.
 
-## Target repository structure
+## Workspace structure
 
-The following structure is planned. Only the documentation and reserved notebook directories described in the [README](../README.md) exist today.
+The following structure is present. Research notebooks are grouped under `research/`. The [development guide](development.md) describes executable entry points.
 
 ```text
 PetFinder/
@@ -64,7 +70,7 @@ PetFinder/
 └── README.md
 ```
 
-When initializing the workspace, organize existing notebooks without losing their contents or references. Prefix Cargo package names, for example `petfinder-core`, while keeping the proposed paths. Distribute large weights as versioned artifacts.
+Cargo package names are prefixed, for example `petfinder-core`. Large model weights belong in external versioned artifacts, not Git.
 
 ## Deferred complexity
 

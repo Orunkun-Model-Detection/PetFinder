@@ -1,0 +1,77 @@
+name: PetFinder foundation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: petfinder-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: petfinder
+          POSTGRES_PASSWORD: petfinder_ci
+          POSTGRES_DB: petfinder_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U petfinder -d petfinder_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://petfinder:petfinder_ci@127.0.0.1:5432/petfinder_test
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check documentation, Rust and browser contracts
+        run: sh scripts/check.sh
+      - name: Check PostgreSQL migrations and readiness
+        run: cargo test -p petfinder-api --test postgres --locked -- --ignored
+      - name: Check the API over HTTP
+        run: |
+          cargo build -p petfinder-api --locked
+          python3 scripts/smoke_api.py
+          python3 scripts/smoke_api.py --database
+      - name: Compile Criterion benchmark
+        run: cargo check -p petfinder-core --benches --locked
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Install frontend tooling
+        run: cargo install trunk --version 0.22.1 --locked
+      - name: Build browser assets
+        working-directory: apps/web
+        run: trunk build --locked
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Build API container
+        run: docker build -t petfinder-api:ci .

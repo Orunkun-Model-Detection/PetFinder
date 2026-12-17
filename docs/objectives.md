@@ -1,52 +1,29 @@
-# Objectives and impact
+# Problem and objectives
 
-Business scope adopted by the team on **December 17, 2026**. Competition requirements and their sources are tracked in the [competition brief](competition.md).
+## Problem
 
-## Mission and research question
+Animal shelters and independent rescuers need recurring funds for food, treatment and rescue. A digital service must attract useful participation, provide a credible reason to contribute, and keep operating costs below the value generated.
 
-Build a digital system that uses artificial intelligence or data science to generate sustainable revenue for animal shelters and rescuers while keeping operating costs to a minimum.
+## Research question
 
-> How can digital interactions among animal enthusiasts maximize net funds raised for shelters through an intelligent system with minimal operating costs?
+How can an intelligent digital interaction increase net funds available to shelters at minimal operating cost?
 
-## Hypotheses to test
+## Evaluation
 
-The project starts from the need to fund food, care, and shelter for animals. We want to test whether a useful or entertaining interaction encourages more regular participation than a simple donation flow, and whether the gain covers the solution's cost. No effect on engagement or revenue has been demonstrated yet.
+Compare one specific interaction and revenue mechanism against a simple baseline without personalization. Select data and a model that address a measurable decision in that interaction.
 
-The proposed journey connects: interest in animals → digital interaction → recommendation, personalization, prediction, or analysis → financial contribution → shelter funding.
+Track:
 
-Donations, paid features, and sponsorship are candidate revenue mechanisms. The first prototype will select one specific interaction and one revenue mechanism to keep evaluation clear.
+- Net funds: revenue received minus refunds, payment fees and attributable operating costs.
+- Actual transfers to beneficiaries, separately from funds available.
+- Contributions per active user and repeated contributions over a defined period.
+- Hosting, model distribution and inference costs.
+- Model quality and errors, separately from financial outcomes.
 
-## Model responsibilities
+Plan the evaluation before collecting results. Report sample size, duration, uncertainty and limitations. A click, a prediction or a simulated payment is not a collected donation.
 
-The model must improve a product decision or interaction and be compared against a simple baseline. The project does not require an LLM, chatbot, or prediction of future revenue alone. Data selection will follow confirmed competition permissions.
+## Decisions still open
 
-## Measuring value
+The first interaction, intended payer, revenue mechanism, dataset and model are not selected. These choices precede product implementation.
 
-For the same period and scope, track:
-
-| Metric | Working definition |
-|---|---|
-| Net funds available to shelters | Revenue received minus refunds, payment fees, and operating costs attributable to the service |
-| Funds actually disbursed | Amounts transferred to beneficiaries, tracked separately from available funds |
-| Value per active user | Net funds divided by the number of active users, with activity explicitly defined |
-| Engagement | Participation, return visits over time, and conversion to a contribution |
-| Recurrence | Repeated contributions over a defined period |
-| Service cost | Hosting, data, storage, model distribution, and inference |
-
-Document fees and fund allocation to avoid counting an expense twice. A simulated donation or sponsorship is not revenue received.
-
-## Expected evidence
-
-The evaluation rubric supplied by the team is included in the [competition brief](competition.md), along with its verification status. It guides the evidence to prepare:
-
-| Dimension | Planning weight | Intended evidence |
-|---|---|---|
-| Data science and modeling | 30% | Baseline, validation, error analysis, and model usefulness |
-| Impact and economic viability | 30% | Revenue journey, net funds, recurrence, and beneficiaries |
-| Functionality and user experience | 20% | A complete journey that works with new inputs |
-| Operating costs and margin | 10% | Attributable costs and their relationship to revenue |
-| Documentation and demonstration | 10% | Reproducible experiments, submission package, and accessible demo |
-
-Compare the intelligent journey against a baseline without personalization under comparable conditions. Plan measurements before the experiment; report duration, sample size, uncertainty, and limitations. Without an experiment involving real users, describe results as simulations or estimates.
-
-An improvement in accuracy, popularity, or click-through rate does not by itself establish an increase in net funds. The [experiment log](experiments.md) will connect model measurements to journey outcomes and costs.
+The [competition brief](competition.md) records external requirements. The [experiment log](experiments.md) will hold evidence. No positive fundraising result is claimed.

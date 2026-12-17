@@ -1,0 +1,9 @@
+.git
+target
+apps/web/dist
+apps/web/node_modules
+.env
+.env.*
+data
+models/artifacts
+.venv

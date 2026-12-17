@@ -1,0 +1,7 @@
+{
+  "name": "petfinder-browser-contracts",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node ../../tests/model-loader.test.mjs" },
+  "engines": { "node": ">=22" }
+}
