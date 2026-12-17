@@ -2,6 +2,8 @@
 
 Le projet est porté par [Orunkun-Model-Detection](https://github.com/Orunkun-Model-Detection) pour le concours AI Fur Good. Lire le [README](README.md) et le [cadrage](docs/competition.md) avant de commencer.
 
+Les [objectifs métier](docs/objectives.md) et la [stack technique](docs/stack.md) fixent les orientations retenues. Le modèle, les données et le mécanisme de revenu restent à choisir. Documenter les changements de ces décisions avec leurs raisons et leurs mesures.
+
 ## Organisation du travail
 
 1. Décrire le problème et le résultat attendu.

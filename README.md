@@ -4,18 +4,26 @@ Projet de l’organisation [Orunkun-Model-Detection](https://github.com/Orunkun-
 
 ## Objectif
 
-Construire un outil de collecte de fonds pour les refuges et les personnes qui secourent des animaux, avec une contribution mesurable de la data science ou du machine learning. Ce cadrage vient du [descriptif secondaire du concours](https://entr.win/c/petfinder-my-ai-fur-good-41cbb7/) ; les règles à confirmer sont recensées dans le [cadrage du concours](docs/competition.md).
+Concevoir un système numérique utilisant l’intelligence artificielle ou la data science pour générer des revenus durables destinés aux refuges et aux sauveteurs d’animaux, avec des coûts de fonctionnement minimaux.
+
+Notre question de recherche : **comment exploiter les interactions numériques des passionnés d’animaux pour maximiser les fonds nets collectés par les refuges, grâce à un système intelligent dont les coûts opérationnels sont minimaux ?**
+
+Les [objectifs métier](docs/objectives.md) guident le produit ; les exigences du concours sont suivies dans le [cadrage](docs/competition.md).
 
 ## État actuel
 
 Le dépôt contient la documentation de préparation et quatre répertoires réservés aux notebooks. Aucun modèle entraîné, notebook exécutable, application, résultat expérimental ou déploiement n’est encore livré.
 
-Le produit précis, les données et les technologies seront choisis pendant le cadrage. Les descriptions d’architecture et les tâches ci-dessous sont des propositions de travail.
+La stack retenue privilégie Rust : Leptos/WASM, Actix Web, Burn, Polars, PostgreSQL/SQLx et inférence locale avec ONNX Runtime Web et WebGPU. Python et Kaggle servent à la validation scientifique. La [stack technique](docs/stack.md) précise les responsabilités, la structure cible et les objectifs d’ingénierie.
+
+Le produit précis, les données, le modèle et le mécanisme de revenu restent à choisir. Les composants décrits ne sont pas encore implémentés ; les performances annoncées sont des cibles à valider.
 
 ## Documentation
 
 | Document | Utilité |
 |---|---|
+| [Objectifs](docs/objectives.md) | Problème métier, fonds nets et preuves d’impact |
+| [Stack technique](docs/stack.md) | Technologies retenues, structure cible et objectifs d’ingénierie |
 | [Concours](docs/competition.md) | Sources, exigences provisoires et points à vérifier |
 | [Feuille de route](docs/roadmap.md) | Étapes et critères de réussite |
 | [Architecture](docs/architecture.md) | Parcours utilisateur, rôle du modèle et intégration envisagée |
@@ -35,6 +43,6 @@ Le produit précis, les données et les technologies seront choisis pendant le c
 
 ## Première étape
 
-Confirmer le règlement officiel, choisir un parcours de collecte et identifier des données utilisables. Définir ensuite une méthode de référence et une mesure de réussite avant de développer le modèle ou l’application.
+Confirmer le règlement officiel, choisir une interaction numérique et son mécanisme de revenu, puis identifier des données utilisables. Définir une référence sans personnalisation et une mesure des fonds nets avant de développer le modèle ou l’application.
 
 Le nom du dépôt identifie notre projet ; aucune affiliation officielle avec PetFinder.my ou Kaggle n’est revendiquée.

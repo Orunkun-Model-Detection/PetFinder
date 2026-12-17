@@ -1,37 +1,57 @@
-# Architecture proposée
+# Architecture Rust du projet
 
-Ce document décrit une piste de réalisation. Aucun composant applicatif n’est encore implémenté et aucune technologie n’est imposée.
+La [stack technique](stack.md) est retenue ; les composants restent à implémenter. Le parcours précis et le modèle seront choisis selon les [objectifs métier](objectives.md).
 
-## Parcours à concevoir
+## Parcours fonctionnel
 
-1. Un refuge ou une personne chargée du secours prépare une campagne.
-2. Le système analyse les informations disponibles.
-3. Il fournit une recommandation compréhensible qui aide à préparer ou à présenter la collecte.
-4. Le responsable relit la recommandation et décide de son utilisation.
-5. Un contributeur découvre la campagne et suit le parcours de contribution.
-6. Le responsable consulte un récapitulatif des contributions et de leur destination.
+Un refuge prépare une campagne. Un passionné d’animaux participe à une interaction numérique ; le système fournit une recommandation ou une personnalisation utile. Le parcours propose une contribution et rend sa destination compréhensible. Le responsable suit les contributions et les fonds destinés au refuge.
 
-Le choix précis de la recommandation reste ouvert : aide à la qualité d’une présentation, classement pertinent de campagnes ou autre fonction justifiée par les données. Il sera consigné avant l’implémentation.
+L’interface, l’inférence et le paiement doivent former un parcours vérifiable. Le modèle n’est pas responsable de confirmer un encaissement.
 
-## Responsabilités envisagées
+```mermaid
+flowchart TD
+    User[Utilisateur] --> Web[Leptos / WASM]
+    Web --> Bridge[Adaptateur JavaScript]
+    Bridge --> ORT[ONNX Runtime Web]
+    ORT --> Local[WebGPU ou WASM CPU local]
+    Web --> API[Actix Web]
+    API --> SQL[SQLx / PostgreSQL]
+    API --> Payments[Stripe si éligible ou simulation]
+    API --> Obs[Tracing / Prometheus]
+    Data[Polars / données] --> Train[Burn ou recherche Python]
+    Train --> Validation[Validation Kaggle / Python]
+    Validation --> ONNX[Artefact ONNX versionné]
+    ONNX --> ORT
+    ONNX --> Burn[Import Burn via burn-onnx]
+```
 
-| Composant | Responsabilité | Preuve attendue |
-|---|---|---|
-| Préparation des données | Nettoyer, documenter et séparer les jeux | Inventaire et séparation reproductibles |
-| Notebook | Entraîner ou analyser, comparer à une référence | Résultats et erreurs consultables |
-| Modèle | Produire une sortie utile au parcours choisi | Mesure adaptée au problème |
-| Application | Afficher les campagnes et les recommandations | Parcours vérifié avec des entrées nouvelles |
-| Contribution | Représenter le montant, le bénéficiaire et le statut | Étapes simulées identifiables |
-| Suivi | Mesurer usage, latence et coût | Rapport fondé sur des mesures |
+## Frontend et inférence locale
 
-## Intégration et choix techniques
+Leptos pilote l’interface. Un adaptateur JavaScript limité à l’inférence reliera Rust/WASM à ONNX Runtime Web via `wasm-bindgen`, selon le [guide d’intégration JavaScript de Leptos](https://book.leptos.dev/web_sys.html).
 
-La recherche pourra utiliser Python et des notebooks. Le langage de l’application, le stockage, l’hébergement et le mode d’inférence seront choisis après une première expérience.
+Le runtime navigateur utilise des API JavaScript. Les modes WebGPU et WASM CPU sont documentés par [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) et son [guide WebGPU](https://onnxruntime.ai/docs/tutorials/web/ep-webgpu.html). Nous testerons le modèle et ses opérateurs, puis le repli local WASM si WebGPU est indisponible. L’indisponibilité de l’inférence aura un état explicite dans l’interface.
 
-Pour chaque modèle, documenter les champs d’entrée, le prétraitement, le format de sortie, la version et le comportement en cas d’erreur. Comparer les sorties du notebook et de l’application sur des exemples fixes.
+Burn sert aux modèles Rust ; ONNX Runtime Web exécute l’artefact ONNX côté navigateur. Une double exécution permanente du même modèle n’est pas prévue.
 
-Le déploiement devra être dimensionné à partir de mesures de latence, de mémoire et de coût. Une technologie ne sera retenue pour ses performances qu’après comparaison sur le même scénario.
+## Pipeline du modèle
 
-## Limites des preuves
+1. Préparer et analyser les données avec Polars et les outils de recherche nécessaires.
+2. Établir une référence, puis entraîner ou adapter le modèle avec Burn ou Python.
+3. Valider la qualité et les erreurs dans le notebook Kaggle/Python.
+4. Produire un artefact ONNX avec prétraitement, dimensions, types, version et empreinte documentés.
+5. Comparer les sorties de référence, ONNX et navigateur sur les mêmes exemples.
+6. Mesurer qualité, latence, mémoire et coût de distribution avant intégration.
 
-Un résultat sur la popularité d’une photo ou sur l’adoption ne mesure pas directement les dons. Toute utilisation d’une telle variable comme indicateur indirect devra être expliquée. Les revenus et l’impact annoncés resteront des estimations tant qu’ils n’auront pas été mesurés.
+La [documentation Burn](https://burn.dev/books/burn/onnx-import.html) décrit l’import avec `burn-onnx` et un export ONNX encore expérimental. Le prototype vérifiera opérateurs, dimensions et versions compatibles avant de retenir le chemin Burn → ONNX. Un modèle étudié en Python pourra être exporté puis importé dans Burn si compatible. L’export ne constitue pas une preuve de parité numérique.
+
+## Backend et données
+
+Actix Web porte les règles métier, SQLx les accès et migrations PostgreSQL. Le navigateur affiche les contributions ; le backend contrôle leur état et, avec un paiement réel, leur confirmation par le prestataire. Un paiement simulé reste identifiable dans les données et les écrans.
+
+Tracing et Prometheus suivront les opérations serveur et les ressources. Les mesures navigateur utiliseront un protocole dédié ; Criterion couvrira les composants Rust natifs.
+
+## Déploiement et limites
+
+Docker et GitHub Actions serviront à construire, vérifier et livrer les composants. La première version privilégiera un backend simple et l’inférence locale, avec les [cibles de coût](stack.md) comme critères à mesurer.
+
+Un résultat de popularité ou d’adoption ne mesure pas directement les dons. Les gains financiers resteront des hypothèses tant que les [mesures d’impact](objectives.md) ne les auront pas établis.

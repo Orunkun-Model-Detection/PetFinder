@@ -8,6 +8,8 @@ Préparer un récit qui relie le besoin du refuge, le parcours de collecte, le r
 
 La démonstration devra présenter le parcours complet et un cas d’erreur. Les mesures du modèle seront reliées au notebook et au [journal d’expériences](experiments.md).
 
+Le dossier reliera la [question de recherche](objectives.md) aux fonds nets, à l’engagement et aux coûts. Il présentera la [stack Rust](stack.md), la parité du modèle et la compatibilité navigateur, en distinguant objectifs et mesures obtenues.
+
 ## Contrôles avant publication
 
 - [ ] Comparer chaque livrable aux exigences officielles à jour.
